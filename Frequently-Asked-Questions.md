@@ -24,6 +24,28 @@ For Chainpoint Nodes we recommend using the public NTP time servers provided by 
 * [Google Public NTP](https://developers.google.com/time/)
 * [How to Configure NTP for Use in the NTP Pool Project on Ubuntu 16.04](https://www.digitalocean.com/community/tutorials/how-to-configure-ntp-for-use-in-the-ntp-pool-project-on-ubuntu-16-04)
 
+### How do I upgrade a Node?
+
+Node's are periodically updated. The process of upgrading a Node is relatively simple.
+
+```
+# cd into your Node directory
+cd ~/chainpoint-node
+
+# stop your Node if running
+make down
+
+# pull the update to the repository
+git pull
+
+# start your Node again
+make up
+
+# check the logs to see that everything is running ok
+# and type 'control - c' when done watching logs
+make logs
+```
+
 ## TNT Rewards, Balances and Credits
 
 ### Is it possible to receive a TNT reward if my Node has not received any hashes?
