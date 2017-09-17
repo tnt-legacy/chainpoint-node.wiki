@@ -58,7 +58,15 @@ Sorry, no undo's in Blockchain.
 
 ### Can I check the credit balance on my Node?
 
-We have temporarily disabled this capability.
+Please upgrade to the latest Node release. You will now see reflected in the logs your current credit balance. It will be displayed after every HTTP call to the Core API that submits a hash. The log entry will look like:
+
+```
+chainpoint-node_1  | 2017-09-17T21:54:08.511567316Z Hash submitted to Core: hash_id_core: bb4fa780-9bf2-11e7-8050-018a1e20efd3 remaining credits: 200
+```
+
+### Can I check the health of my Node in the audit system?
+
+This feature has been temporarily disabled.
 
 ### Has my Node been selected to receive a TNT reward?
 
