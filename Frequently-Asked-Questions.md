@@ -24,7 +24,11 @@ For Chainpoint Nodes we recommend using the public NTP time servers provided by 
 * [Google Public NTP](https://developers.google.com/time/)
 * [How to Configure NTP for Use in the NTP Pool Project on Ubuntu 16.04](https://www.digitalocean.com/community/tutorials/how-to-configure-ntp-for-use-in-the-ntp-pool-project-on-ubuntu-16-04)
 
-## TNT and Credits
+## TNT Rewards, Balances and Credits
+
+### I sent too much TNT which were converted to credits. I changed my mind, can I have them back?
+
+Sorry, no undo's in Blockchain.
 
 ### Can I check the credit balance on my Node?
 
@@ -37,3 +41,43 @@ Yes, visit one of our Core clusters at the address:
 This will display information about your Node including its public address, how many credits it has, and some of its recent audit results. This will let you determine if your Node is considered healthy. The results are in JSON format, so if you are viewing this in a browser you might want to use something like the [json-viewer](https://github.com/tulios/json-viewer) Chrome extension to make it more readable.
 
 You'll want each of the audit tests to be passing (`true`) for at least the last two hours to be eligible for rewards.
+
+### Has my Node been selected to receive a TNT reward?
+
+Check the Etherscan.io page for `Token Transfers` for your Node's address. If you have received any TNT rewards you will see an `IN` transfer of `Tierion Network Token`.
+
+`https://etherscan.io/address/0xYOUR_ETHEREUM_ADDRESS_HERE#tokentxns`
+
+## Operating and Monitoring a Node
+
+### Has my Node received any hashes?
+
+You can scan your logs for an entry that shows `aggregation` events. Aggregation is what happens when one or more hashes come in, and new Merkle tree is built.
+
+`[sudo] sudo docker-compose logs -t | grep -i 'Building aggregation tree'`
+
+### How can I find and backup my private Node Authentication Key?
+
+This authentication key is put in the logs for your Node when it starts. The best way to find it at the moment is to run the following command in your `chainpoint-node` directory.
+
+`[sudo] docker-compose logs -t | grep -i 'private auth key'`
+
+The need to add the `sudo` command at the beginning is dependent on how your system `docker-compose` is setup. Try it without it first, and add it if you see permission errors.
+
+Once you see the entry, copy the entire line, or just the hexadecimal secret, somewhere safe.
+
+### How can I escape from viewing `make logs`?
+
+Press the `control` + `c` keys at the same time.
+
+### I see an error like `ERROR: Couldn't connect to Docker daemon at http+docker://localunixsocket`. Help?
+
+If you see an error such as:
+
+```
+ERROR: Couldn't connect to Docker daemon at http+docker://localunixsocket - is it running?
+
+If it's at a non-standard location, specify the URL with the DOCKER_HOST environment variable
+```
+
+This likely means that you tried to run a Docker command but your local user doesn't have permissions to control Docker or `docker-compose`. Try adding `sudo` at the front of your command.
