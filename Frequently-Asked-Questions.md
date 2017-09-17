@@ -26,6 +26,10 @@ For Chainpoint Nodes we recommend using the public NTP time servers provided by 
 
 ## TNT Rewards, Balances and Credits
 
+### Is it possible to receive a TNT reward if my Node has not received any hashes?
+
+Yes.
+
 ### I sent too much TNT which were converted to credits. I changed my mind, can I have them back?
 
 Sorry, no undo's in Blockchain.
