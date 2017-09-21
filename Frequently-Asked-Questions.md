@@ -76,6 +76,10 @@ Check the Etherscan.io page for `Token Transfers` for your Node's address. If yo
 
 ## Operating and Monitoring a Node
 
+### I am seeing `Killed` or `Error 137` in my Node logs.
+
+This likely means that your Node has been killed by the Linux OOM (Out Of Memory) reaper. See [https://bobcares.com/blog/error-137-docker/](https://bobcares.com/blog/error-137-docker/)
+
 ### Has my Node received any hashes?
 
 You can scan your logs for an entry that shows `aggregation` events. Aggregation is what happens when one or more hashes come in, and new Merkle tree is built.
