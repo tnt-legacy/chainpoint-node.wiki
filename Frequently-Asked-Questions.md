@@ -80,6 +80,8 @@ Check the Etherscan.io page for `Token Transfers` for your Node's address. If yo
 
 This likely means that your Node has been killed by the Linux OOM (Out Of Memory) reaper. See [https://bobcares.com/blog/error-137-docker/](https://bobcares.com/blog/error-137-docker/)
 
+You might want to increase the RAM on your server and/or add a Swap file. See [https://www.digitalocean.com/community/tutorials/how-to-add-swap-space-on-ubuntu-16-04](https://www.digitalocean.com/community/tutorials/how-to-add-swap-space-on-ubuntu-16-04)
+
 ### Has my Node received any hashes?
 
 You can scan your logs for an entry that shows `aggregation` events. Aggregation is what happens when one or more hashes come in, and new Merkle tree is built.
