@@ -76,6 +76,12 @@ Check the Etherscan.io page for `Token Transfers` for your Node's address. If yo
 
 ## Operating and Monitoring a Node
 
+### I am seeing `Range Error, Array Buffer allocation failed...` messages in the logs. What gives?
+
+This may be memory related.
+
+You might want to increase the RAM on your server and/or add a Swap file. See [https://www.digitalocean.com/community/tutorials/how-to-add-swap-space-on-ubuntu-16-04](https://www.digitalocean.com/community/tutorials/how-to-add-swap-space-on-ubuntu-16-04)
+
 ### I am seeing `Killed` or `Error 137` in my Node logs.
 
 This likely means that your Node has been killed by the Linux OOM (Out Of Memory) reaper. See [https://bobcares.com/blog/error-137-docker/](https://bobcares.com/blog/error-137-docker/)
