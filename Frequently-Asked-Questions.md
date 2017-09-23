@@ -2,6 +2,10 @@
 
 ## Installation/Setup
 
+### How much RAM does my Node server need?
+
+We see best results with servers that have at least 1GB of RAM available. Servers with less than 1GB of RAM will likely need at least a swap file configured, but may not perform as well. See other answers related to RAM on this page.
+
 ### How do I edit the `.env` file?
 
 One of the simplest tools for editing files is called `nano`. Check out the following links for some potentially helpful information.
