@@ -6,6 +6,12 @@
 
 We see best results with servers that have at least 1GB of RAM available. Servers with less than 1GB of RAM will likely need at least a swap file configured, but may not perform as well. See other answers related to RAM on this page.
 
+### Can I run more than one Node on a single server using a single IP address?
+
+We do not recommend, encourage or provide support for this configuration. We do not allow Nodes to register that do not have a unique public IP address specified in their configuration. We do not allow Nodes to register with DNS names (which may mask the use of a single server to host multiple Nodes).
+
+Running more than one Node on a single server is not aligned with our mission to provide an efficient infrastructure for anchoring hashes of data to public blockchains at scale.
+
 ### How do I edit the `.env` file?
 
 One of the simplest tools for editing files is called `nano`. Check out the following links for some potentially helpful information.
