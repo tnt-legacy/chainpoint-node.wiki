@@ -76,7 +76,15 @@ chainpoint-node_1  | 2017-09-17T21:54:08.511567316Z Hash submitted to Core: hash
 
 ### Can I check the health of my Node in the audit system?
 
-This feature has been temporarily disabled.
+Yes, but this HTTP endpoint to access this information may be rate-limited to prevent abuse.
+
+Visit one of the following, replacing `ETH_ADDRESS` with the Ethereum address your Node is registered with (starting with `0x`):
+
+```
+https://a.chainpoint.org/nodes/ETH_ADDRESS
+https://b.chainpoint.org/nodes/ETH_ADDRESS
+https://c.chainpoint.org/nodes/ETH_ADDRESS
+```
 
 ### Has my Node been selected to receive a TNT reward?
 
