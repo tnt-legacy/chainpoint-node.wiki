@@ -114,7 +114,9 @@ You can scan your logs for an entry that shows `aggregation` events. Aggregation
 
 ### How can I find and backup my private Node Authentication Key?
 
-This authentication key is put in the logs for your Node when it starts. The best way to find it at the moment is to run the following command in your `chainpoint-node` directory.
+Documentation on the import/export of authentication keys can be found in the [README](https://github.com/chainpoint/chainpoint-node#node-authentication-keys).
+
+This authentication key is also put in the logs for your Node when it starts. The best way to find it is to run the following command in your `chainpoint-node` directory.
 
 `[sudo] docker-compose logs -t | grep -i 'private auth key'`
 
@@ -122,10 +124,9 @@ The need to add the `sudo` command at the beginning is dependent on how your sys
 
 Once you see the entry, copy the entire line, or just the hexadecimal secret, somewhere safe.
 
-
 ### How can I re-import my private Node Authentication Key if I've moved to a new machine or wiped my data?
 
-This is not currently supported. We are working towards a solution for this in the very near term.
+Documentation on the import/export of authentication keys can be found in the [README](https://github.com/chainpoint/chainpoint-node#node-authentication-keys).
 
 ### How can I escape from viewing `make logs`?
 
