@@ -56,6 +56,14 @@ make up
 make logs
 ```
 
+You can do it with a single-line command as well if you prefer.
+
+```
+cd ~/chainpoint-node && make down && git pull && make up && make logs
+```
+
+Versions of the Node software higher than `1.1.7` also have a `make upgrade` task that performs the same command.
+
 ## TNT Rewards, Balances and Credits
 
 ### Is it possible to receive a TNT reward if my Node has not received any hashes?
