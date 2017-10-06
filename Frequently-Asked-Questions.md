@@ -84,6 +84,8 @@ chainpoint-node_1  | 2017-09-17T21:54:08.511567316Z Hash submitted to Core: hash
 
 ### Can I check the health of my Node in the audit system?
 
+Update: Node health checks are temporarily unavailable.
+
 Yes, but this HTTP endpoint to access this information may be rate-limited to prevent abuse.
 
 Visit one of the following, replacing `ETH_ADDRESS` with the Ethereum address your Node is registered with (starting with `0x`):
