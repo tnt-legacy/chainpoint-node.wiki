@@ -6,7 +6,7 @@
 
 We have implemented a temporary cap on Node registrations. We will periodically increase the maximum registered Nodes. Please try again later.
 
-### When I try to register my Node I see an Error “Node version 1.2.0 or greater required” (status code 426)?
+### When I try to register my Node I see an Error “Node version `1.2.0` or greater required” (status code 426)?
 
 In order to register, you must be running the latest supported version of the Node software. Please upgrade and try again.
 
