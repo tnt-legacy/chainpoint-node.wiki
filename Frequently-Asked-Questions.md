@@ -2,37 +2,37 @@
 
 ## Node Registration
 
-### How much TNT balance do I need to register a Node?
+### How much TNT balance is required to register a Node?
 
 Currently, you need a minimum balance of 5000 TNT assigned to the Ethereum address you are trying to register your Node with.
 
 ### What are the current TNT rewards?
 
-We are currently rewarding Node operators with 500 TNT every thirty minutes. The Node that will receive a reward is chosen randomly once every thirty minutes from the list of eligible Nodes. Nodes that are eligible for rewards must have passed all audit checks for the last two hours. Only one Node is chosen for each thirty minute reward period.
+A single node will receive 500 TNT every thirty minutes. The Node that will receive this reward is chosen randomly once every thirty minutes from the list of eligible Nodes. Nodes that are eligible for rewards must have passed all audit checks for the last two hours. Only one Node is chosen for each thirty minute reward period.
 
 ### How is the new registration handling my old Auth (HMAC) keys?
 
-We have started a new registration table. All previous HMAC Auth keys are no longer valid and can be discarded. You will be issued a new Auth key on successful registration. You are encouraged to back this key up with `make auth-keys`.
+Nodes now have a new registration table. All previous HMAC Auth keys are no longer valid and can be discarded. You will be issued a new Auth key on successful registration. You are encouraged to back this key up with `make auth-keys`.
 
 ### When I try to register my Node I see an Error “Maximum number of Node registrations has been reached” (status code 403)?
 
-We have implemented a temporary cap on Node registrations. We will periodically increase the maximum registered Nodes. Please try again later.
+The number of nodes that can register has been temporary limited. We will periodically increase the maximum registered Nodes. Please try again later.
 
 ### When I try to register my Node I see an Error “Node version `1.2.0` or greater required” (status code 426)?
 
-In order to register, you must be running the latest supported version of the Node software. Please upgrade and try again.
+To register, you must run the latest supported version of the Node software. Please upgrade and try again.
 
 ### When I try to register my Node I see an Error “TNT address `ETH_ADDRESS` does not have the minimum balance of `5000` TNT for Node operation” (status code 403)?
 
-The Ethereum address associated with your Node does not have the minimum balance of TNT that is required. Please assign TNT to this address before trying again.
+The Ethereum address associated with your Node does not have the minimum required TNT balance. Please assign TNT to this address before trying again.
 
 ### When I try to register my Node I see an Error “the Ethereum address provided is already registered” (status code 409)?
 
-Our registration requires each Node to provide a unique Ethereum address. Please create a new address, assigned the proper minimum balance of TNT, and try again.
+Registration requires each Node to have a unique Ethereum address. Please create a new address, send the proper minimum balance of TNT to the address, and try again.
 
 ### When I try to register my Node I see an Error “the public URI provided is already registered” (status code 409)?
 
-Our registration requires each Node to provide a unique IPv4 address. Please ensure that the public URI in your `.env` file is unique to your Node, and try again.
+Registration requires each Node to provide a unique IPv4 address. Please ensure that the public URI in your `.env` file is unique to your Node, and try again.
 
 ### When I try to register my Node, I see errors with status code 429, what does this mean?
 
@@ -42,7 +42,7 @@ The 429 status code indicates that your have exceeded the permissible rate limit
 
 ### How much RAM does my Node server need?
 
-We see best results with servers that have at least 1GB of RAM available. Servers with less than 1GB of RAM will likely need at least a swap file configured, but may not perform as well. See other answers related to RAM on this page.
+Nodes should have at least 1GB of RAM available. Servers with less than 1GB of RAM will likely need at least a swap file configured, but may not perform as well. See other answers related to RAM on this page.
 
 ### Can I run more than one Node on a single server using a single IP address?
 
