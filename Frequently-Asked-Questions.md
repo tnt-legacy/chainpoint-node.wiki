@@ -10,7 +10,7 @@ We have implemented a temporary cap on Node registrations. We will periodically 
 
 In order to register, you must be running the latest supported version of the Node software. Please upgrade and try again.
 
-### When I try to register my Node I see an Error “TNT address [ETH_ADDRESS] does not have the minimum balance of 5000 TNT for Node operation” (status code 403)?
+### When I try to register my Node I see an Error “TNT address `ETH_ADDRESS` does not have the minimum balance of `5000` TNT for Node operation” (status code 403)?
 
 The Ethereum address associated with your Node does not have the minimum balance of TNT that is required. Please assign TNT to this address before trying again.
 
