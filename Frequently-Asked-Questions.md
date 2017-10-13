@@ -2,6 +2,10 @@
 
 ## Node Registration
 
+### How is the new registration handling my old Auth (HMAC) keys?
+
+We have started a new registration table. All previous HMAC Auth keys are no longer valid and can be discarded. You will be issued a new Auth key on successful registration. You are encouraged to back this key up with `make auth-keys`.
+
 ### When I try to register my Node I see an Error “Maximum number of Node registrations has been reached” (status code 403)?
 
 We have implemented a temporary cap on Node registrations. We will periodically increase the maximum registered Nodes. Please try again later.
