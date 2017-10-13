@@ -1,5 +1,31 @@
 # Frequently Asked Questions
 
+## Node Registration
+
+### When I try to register my Node I see an Error “Maximum number of Node registrations has been reached” (status code 403)?
+
+We have implemented a temporary cap on Node registrations. We will periodically increase the maximum registered Nodes. Please try again later.
+
+### When I try to register my Node I see an Error “Node version 1.2.0 or greater required” (status code 426)?
+
+In order to register, you must be running the latest supported version of the Node software. Please upgrade and try again.
+
+### When I try to register my Node I see an Error “TNT address [ETH_ADDRESS] does not have the minimum balance of 5000 TNT for Node operation” (status code 403)?
+
+The Ethereum address associated with your Node does not have the minimum balance of TNT that is required. Please assign TNT to this address before trying again.
+
+### When I try to register my Node I see an Error “the Ethereum address provided is already registered” (status code 409)?
+
+Our registration requires each Node to provide a unique Ethereum address. Please create a new address, assigned the proper minimum balance of TNT, and try again.
+
+### When I try to register my Node I see an Error “the public URI provided is already registered” (status code 409)?
+
+Our registration requires each Node to provide a unique IPv4 address. Please ensure that the public URI in your `.env` file is unique to your Node, and try again.
+
+### When I try to register my Node, I see errors with status code 429, what does this mean?
+
+The 429 status code indicates that your have exceeded the permissible rate limits for our API. This will clear according to the rate limit rules automatically over time for your IP address.
+
 ## Installation/Setup
 
 ### How much RAM does my Node server need?
