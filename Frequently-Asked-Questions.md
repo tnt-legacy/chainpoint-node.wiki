@@ -14,6 +14,10 @@ A single node will receive 500 TNT every thirty minutes. The Node that will rece
 
 Nodes now have a new registration table. All previous HMAC Auth keys are no longer valid and can be discarded. You will be issued a new Auth key on successful registration. You are encouraged to back this key up with `make auth-keys`.
 
+### I see a message in the logs like: "INFO : App : Performing daily Auto-restart... error Command failed with exit code 1."
+
+The current implementation of the Node application firewall requires a restart of the Node.js server process to pick up changes to the IP block list. This will happen once per day at a random time for each Node. This is to be considered normal operating behavior and doesn't need to be reported. Docker will automatically restart the process within a few seconds.
+
 ### When I try to register my Node I see an Error “Maximum number of Node registrations has been reached” (status code 403)?
 
 The number of nodes that can register has been temporary limited. We will periodically increase the maximum registered Nodes. Please try again later.
