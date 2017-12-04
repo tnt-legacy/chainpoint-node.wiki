@@ -146,6 +146,10 @@ Check the Etherscan.io page for `Token Transfers` for your Node's address. If yo
 
 ## Operating and Monitoring a Node
 
+### I am seeing `WARNING : Orphan container` messages in the logs.
+
+We utilize two `docker-compose.yaml` files, one for the main application, and one that is only used if `ntpd` is not running on your system. In such a case we'll start an `ntpd` daemon in a docker container for you. When shutting down the main Node application Docker Compose will complain about this `orphan container` (which is not managed by the primary config). This warning can be safely ignored (the Docker team is working on a fix for this).
+
 ### I am seeing `Range Error, Array Buffer allocation failed...` messages in the logs. What gives?
 
 This may be memory related.
