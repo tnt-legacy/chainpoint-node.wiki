@@ -46,11 +46,11 @@ The 429 status code indicates that your have exceeded the permissible rate limit
 
 ### How much RAM does my Node server need?
 
-Nodes should have at least 1GB of RAM available. Servers with less than 1GB of RAM will likely need at least a swap file configured, but may not perform as well. See other answers related to RAM on this page.
+Nodes should have at least 1GB of RAM available. Servers with less than 1GB of RAM are not supported. Even servers with 1GB of RAM will likely need a swap file configured to avoid RAM starvation. See other answers related to RAM on this page.
 
 ### Can I run more than one Node on a single server using a single IP address?
 
-We do not recommend, encourage or provide support for this configuration. We do not allow Nodes to register that do not have a unique public IP address specified in their configuration. We do not allow Nodes to register with DNS names (which may mask the use of a single server to host multiple Nodes).
+No. We do not allow Nodes to register that do not have a unique public IP address specified in their configuration. We do not allow Nodes to register with DNS names (which may mask the use of a single server to host multiple Nodes).
 
 Running more than one Node on a single server is not aligned with our mission to provide an efficient infrastructure for anchoring hashes of data to public blockchains at scale.
 
@@ -84,27 +84,13 @@ Node's are periodically updated. The process of upgrading a Node is relatively s
 # cd into your Node directory
 cd ~/chainpoint-node
 
-# stop your Node if running
-make down
-
-# pull the update to the repository
-git pull
-
-# start your Node again
-make up
+# Upgrade & Restart Node
+make upgrade
 
 # check the logs to see that everything is running ok
 # and type 'control - c' when done watching logs
 make logs
 ```
-
-You can do it with a single-line command as well if you prefer.
-
-```
-cd ~/chainpoint-node && make down && git pull && make up && make logs
-```
-
-Versions of the Node software higher than `1.1.7` also have a `make upgrade` task that performs the same command.
 
 ## TNT Rewards, Balances and Credits
 
@@ -126,23 +112,15 @@ chainpoint-node_1  | 2017-09-17T21:54:08.511567316Z Hash submitted to Core: hash
 
 ### Can I check the health of my Node in the audit system?
 
-Update: Node health checks are temporarily unavailable.
-
-Yes, but this HTTP endpoint to access this information may be rate-limited to prevent abuse.
-
-Visit one of the following, replacing `ETH_ADDRESS` with the Ethereum address your Node is registered with (starting with `0x`):
-
-```
-https://a.chainpoint.org/nodes/ETH_ADDRESS
-https://b.chainpoint.org/nodes/ETH_ADDRESS
-https://c.chainpoint.org/nodes/ETH_ADDRESS
-```
+Node health checks are currently unavailable.
 
 ### Has my Node been selected to receive a TNT reward?
 
 Check the Etherscan.io page for `Token Transfers` for your Node's address. If you have received any TNT rewards you will see an `IN` transfer of `Tierion Network Token`.
 
 `https://etherscan.io/address/0xYOUR_ETHEREUM_ADDRESS_HERE#tokentxns`
+
+Nodes with version 1.3.3 or higher will also now log rewards to the Node console.
 
 ## Operating and Monitoring a Node
 
@@ -166,19 +144,11 @@ You might want to increase the RAM on your server and/or add a Swap file. See [h
 
 You can scan your logs for an entry that shows `aggregation` events. Aggregation is what happens when one or more hashes come in, and new Merkle tree is built.
 
-`[sudo] sudo docker-compose logs -t | grep -i 'Building aggregation tree'`
+`[sudo] sudo docker-compose logs -t | grep -i 'aggregation'`
 
 ### How can I find and backup my private Node Authentication Key?
 
 Documentation on the import/export of authentication keys can be found in the [README](https://github.com/chainpoint/chainpoint-node#node-authentication-keys).
-
-This authentication key is also put in the logs for your Node when it starts. The best way to find it is to run the following command in your `chainpoint-node` directory.
-
-`[sudo] docker-compose logs -t | grep -i 'private auth key'`
-
-The need to add the `sudo` command at the beginning is dependent on how your system `docker-compose` is setup. Try it without it first, and add it if you see permission errors.
-
-Once you see the entry, copy the entire line, or just the hexadecimal secret, somewhere safe.
 
 ### How can I re-import my private Node Authentication Key if I've moved to a new machine or wiped my data?
 
