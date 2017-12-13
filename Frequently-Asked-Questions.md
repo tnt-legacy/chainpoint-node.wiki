@@ -8,7 +8,7 @@ Currently, you need a minimum balance of 5000 TNT assigned to the Ethereum addre
 
 ### What are the current TNT rewards?
 
-A single node will receive 500 TNT every thirty minutes. The Node that will receive this reward is chosen randomly once every thirty minutes from the list of eligible Nodes. Nodes that are eligible for rewards must have passed all audit checks for the last two hours. Only one Node is chosen for each thirty minute reward period.
+A single node will receive 1,000 TNT every thirty minutes. The Node that will receive this reward is chosen randomly once every thirty minutes from the list of eligible Nodes. Nodes that are eligible for rewards must have passed all audit checks for the last two hours. Only one Node is chosen for each thirty minute reward period.
 
 ### How is the new registration handling my old Auth (HMAC) keys?
 
