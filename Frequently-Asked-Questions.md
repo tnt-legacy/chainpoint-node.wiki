@@ -48,7 +48,7 @@ This is a Docker/Docker Compose issue that has been reported to occasionally hap
 
 Please see the following bug comment for a potential solution.
 
-[https://github.com/moby/moby/issues/17217#issuecomment-196607597](https://github.com/moby/moby/issues/17217#issuecomment-196607597)
+[https://github.com/chainpoint/chainpoint-node/issues/83](https://github.com/chainpoint/chainpoint-node/issues/83)
 
 ## Installation/Setup
 
