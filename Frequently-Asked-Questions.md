@@ -42,6 +42,14 @@ Registration requires each Node to provide a unique IPv4 address. Please ensure 
 
 The 429 status code indicates that your have exceeded the permissible rate limits for our API. This will clear according to the rate limit rules automatically over time for your IP address.
 
+### When I try to `make down` my Node, I see errors similar to `ERROR: network ... has active endpoints Makefile:33: recipe for target 'down' failed`, what does this mean?
+
+This is a Docker/Docker Compose issue that has been reported to occasionally happen in other Docker Compose use-cases. It seems to be due to a stale Docker network connection.
+
+Please see the following bug comment for a potential solution.
+
+[https://github.com/moby/moby/issues/17217#issuecomment-196607597](https://github.com/moby/moby/issues/17217#issuecomment-196607597)
+
 ## Installation/Setup
 
 ### How much RAM does my Node server need?
