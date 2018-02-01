@@ -40,16 +40,16 @@ Create a SHA-256 hash of the content you’d like to anchor to the Chainpoint an
 
 ### Step 2 - Submit a Hash
 
-Submit your hash to a Node’s POST /hashes endpoint. The API’s JSON response will include a `hash_id_node` property, which is the unique identifier for your Chainpoint Proof.
+Submit your hash to a Node’s `POST /hashes` endpoint. The API’s JSON response will include a `hash_id_node` property, which is the unique identifier for your Chainpoint Proof.
 
 ### Step 3 - Retrieve a partial Chainpoint Proof
 
-Wait ~15 seconds for your hash to be anchored to the Chainpoint Calendar. Retrieve the proof for that hash using the Node’s GET /proofs/:hash_id endpoint. You must request the proof from the same Node that you submitted the hash to. You will now have a partial Chainpoint proof. This proof points to the Chainpoint Calendar blockchain. 
+Wait ~15 seconds for your hash to be anchored to the Chainpoint Calendar. Retrieve the proof for that hash using the Node’s `GET /proofs/:hash_id` endpoint. You must request the proof from the same Node that you submitted the hash to. You will now have a partial Chainpoint proof. This proof points to the Chainpoint Calendar blockchain. 
 
 ### Step 4 - Retrieve a full Chainpoint Proof
 
-It can take up to two hours to publish a Bitcoin transaction and wait for that transaction to confirm sufficiently. Chainpoint waits for 6 confirmations of a Bitcoin transaction to ensure its permanence on the Bitcoin blockchain. After two hours, once again, retrieve the proof using the Node’s GET /proofs/:hash_id endpoint. You will receive an updated version of your proof containing new information anchoring your hash to the Bitcoin blockchain in addition to the Calendar anchor.
+It can take up to two hours to publish a Bitcoin transaction and wait for that transaction to confirm sufficiently. Chainpoint waits for 6 confirmations of a Bitcoin transaction to ensure its permanence on the Bitcoin blockchain. After two hours, once again, retrieve the proof using the Node’s `GET /proofs/:hash_id` endpoint. You will receive an updated version of your proof containing new information anchoring your hash to the Bitcoin blockchain in addition to the Calendar anchor.
 
 ### Step 5 - Verify a Chainpoint Proof
 
-At any time, you may submit your proof to a Node’s POST /verify endpoint.  Any Node on the network will be able to perform a verification of your proof. The API response will let you know if the proof is valid or not. The verify function will verify both the partial and full Chainpoint proofs.
+At any time, you may submit your proof to a Node’s `POST /verify` endpoint.  Any Node on the network will be able to perform a verification of your proof. The API response will let you know if the proof is valid or not. The verify function will verify both the partial and full Chainpoint proofs.
