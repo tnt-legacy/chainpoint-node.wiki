@@ -31,7 +31,7 @@ https://app.swaggerhub.com/apis/chainpoint/node/1.0.0
 SwaggerHub provides sample request and response data. You can also test the API calls in the browser, and generate basic API wrappers for over 30 development environments.
 
 
-## Basic Tutorial to Create a Chainpoint Proof
+## How to Create a Chainpoint Proof
 
 Creating a Chainpoint proof is a multistep process that can take up two hours to complete. This tutorial walks you through the basic steps.
 
