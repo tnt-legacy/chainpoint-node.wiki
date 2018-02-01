@@ -1,5 +1,6 @@
 This document explains how to communicate directly with a Chainpoint Node to create and verify Chainpoint proofs using only simple HTTP API calls.
 
+These simple HTTP API calls allow you to interact with Chainpoint using any programming language or script that supports simple HTTP calls. For more complex scenarios we recommend using a client library such as our [chainpoint-client-js](https://github.com/chainpoint/chainpoint-client-js) for Node.js
 
 ## Chainpoint Node service discovery
 The first step is to acquire the IP addresses of some Nodes on the network. The following URLs will provide a list of five public Chainpoint Nodes. The list of nodes is updated periodically.
