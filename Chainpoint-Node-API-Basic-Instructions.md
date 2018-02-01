@@ -4,9 +4,11 @@ This document explains how to communicate directly with a Chainpoint Node to cre
 ## Chainpoint Node service discovery
 The first step is to acquire the IP addresses of some Nodes on the network. The following URLs will provide a list of five public Chainpoint Nodes. The list of nodes is updated periodically.
 
-`https://a.chainpoint.org/nodes/random
+```
+https://a.chainpoint.org/nodes/random
 https://b.chainpoint.org/nodes/random
-https://c.chainpoint.org/nodes/random`
+https://c.chainpoint.org/nodes/random
+```
 
 Use any of resulting IP addresses to make your Node API requests. We recommend submitting your hashes to multiple Nodes. This ensures you’re able to retrieve a proof if one of the nodes goes offline.
 
