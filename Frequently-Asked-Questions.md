@@ -10,10 +10,6 @@ Currently, you need a minimum balance of 5000 TNT assigned to the Ethereum addre
 
 A single node will receive 1,500 TNT every thirty minutes. The Node that will receive this reward is chosen randomly once every thirty minutes from the list of eligible Nodes. Nodes that are eligible for rewards must have passed all audit checks for the last two hours. Only one Node is chosen for each thirty minute reward period.
 
-### How is the new registration handling my old Auth (HMAC) keys?
-
-Nodes now have a new registration table. All previous HMAC Auth keys are no longer valid and can be discarded. You will be issued a new Auth key on successful registration. You are encouraged to back this key up with `make auth-keys`.
-
 ### I see a message in the logs like: "INFO : App : Performing daily Auto-restart... error Command failed with exit code 1."
 
 The current implementation of the Node application firewall requires a restart of the Node.js server process to pick up changes to the IP block list. This will happen once per day at a random time for each Node. This is to be considered normal operating behavior and doesn't need to be reported. Docker will automatically restart the process within a few seconds.
