@@ -73,12 +73,7 @@ SSH is an essential tool when logging into remote servers. These days its hard t
 
 ### How do I make sure my system time is accurate?
 
-Linux servers use a system service known as the Network Time Protocol (NTP) for synchronizing themselves to extremely accurate time sources. It is quite easy to setup a server so that it will stay within milliseconds of the International Atomic Clocks.
-
-For Chainpoint Nodes we recommend using the public NTP time servers provided by Google. This will ensure that your servers are as close to Tierion Core server time as possible. Your Node will be continuously audited to ensure that it is within tolerances. Please take a moment to setup NTP to ensure you stay eligible for rewards over time.
-
-* [Google Public NTP](https://developers.google.com/time/)
-* [How to Configure NTP for Use in the NTP Pool Project on Ubuntu 16.04](https://www.digitalocean.com/community/tutorials/how-to-configure-ntp-for-use-in-the-ntp-pool-project-on-ubuntu-16-04)
+Please see the [NTP configuration](https://github.com/chainpoint/chainpoint-node#sync-your-system-clock-with-ntp) section of the main README to learn how to sync your system clock with NTP.
 
 ### How do I upgrade a Node?
 
