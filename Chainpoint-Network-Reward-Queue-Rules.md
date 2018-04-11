@@ -1,6 +1,6 @@
 ## Queue Initialization
 
-- The rewards queue will be initialized with a set of healthy Chainpoint Nodes that have passed the previous four audits.
+- The rewards queue will be initialized with a set of healthy Chainpoint Nodes that have passed any `1` of the previous four audits.
 - This set of healthy Nodes will be rank ordered by `created_at` (descending, oldest last) and each will be assigned an initial audit score. The oldest Nodes at the end of the list get the highest scores.
 - All Nodes not selected as healthy at the moment of queue creation will receive an audit score of `0`.
 
