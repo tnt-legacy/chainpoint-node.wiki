@@ -1,5 +1,3 @@
-# Chainpoint Network Reward Queue Rules
-
 ## Queue Initialization
 
 - The rewards queue will be initialized with a set of healthy Chainpoint Nodes that have passed the previous four audits.
