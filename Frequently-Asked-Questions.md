@@ -133,13 +133,13 @@ You can scan your logs for an entry that shows `aggregation` events. Aggregation
 
 `[sudo] sudo docker-compose logs -t | grep -i 'aggregation'`
 
-### How can I find and backup my private Node Authentication Key?
+### How can I backup or restore my private Node HMAC Authentication Key?
 
-Documentation on the import/export of authentication keys can be found in the [README](https://github.com/chainpoint/chainpoint-node#node-authentication-keys).
+Documentation on the backup/restore of HMAC Auth keys can be found in the [README](https://github.com/chainpoint/chainpoint-node#node-authentication-key-backuprestore).
 
 ### How can I re-import my private Node Authentication Key if I've moved to a new machine or wiped my data?
 
-Documentation on the import/export of authentication keys can be found in the [README](https://github.com/chainpoint/chainpoint-node#node-authentication-keys).
+Documentation on the backup/restore of HMAC Auth keys can be found in the [README](https://github.com/chainpoint/chainpoint-node#node-authentication-key-backuprestore).
 
 ### How can I escape from viewing `make logs`?
 
