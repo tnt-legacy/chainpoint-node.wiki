@@ -99,7 +99,7 @@ Yes.
 
 ### Can I check the health of my Node in the audit system?
 
-Node health checks are currently unavailable.
+Yes! As of version 1.4.0 of the Chainpoint Node software there is a user interface available that will provide you with results of recent audits and other health data.
 
 ### Has my Node been selected to receive a TNT reward?
 
