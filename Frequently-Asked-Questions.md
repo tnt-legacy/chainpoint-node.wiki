@@ -1,5 +1,35 @@
 # Frequently Asked Questions
 
+## Node UI
+
+### How can I see my Node's UI in my browser?
+
+Visit the IP address of your Node in a browser. http://NODEIP
+
+### What is the password for the Node UI?
+
+By default, the password is the same as the Node's `NODE_TNT_ADDRESS` you configured in your `.env` file.
+
+### I'm using Microsoft's Edge browser, and I can't seem to login?
+
+We are aware of this issue and we will see if we can resolve it.
+
+### Where in the UI do I find stats about my Node's health?
+
+Click on the menu button in the top right of the web page once you login. Open the 'About' page.
+
+### On my 'About' page I see only a few lines of info, and no stats?
+
+This is possibly due to a mis-configured `NODE_PUBLIC_URI` variable in your `.env` file. If you are sending the wrong IP address for your Node to Chainpoint Core it will not be able to conduct audits of your Node, and it will not be able to send stats down to the Node. Make sure the IP address is *exactly* the same as the one you used to visit the Node UI in your browser.
+
+### On the 'Activity' page I see that my Node has not received any hashes for a while. Is this OK?
+
+Yes. Receiving hashes is not one of the criteria used for determining reward eligibility. While we build out the network of Nodes not all will be found in the service discovery mechanism at all times, and so hashes coming into the network are directed to a changing set of Nodes. This is normal.
+
+### The NTP field on the 'About' page shows a delta from the Core time. Is this OK?
+
+Yes, as long as your Node is being audited and showing a delta of less than 1000ms your Node is keeping good enough time. You won't fail an audit for time unless your Node is more than 5000ms off.
+
 ## Node Registration
 
 ### How much TNT balance is required to register a Node?
