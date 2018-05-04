@@ -20,7 +20,7 @@ Click on the menu button in the top right of the web page once you login. Open t
 
 ### On my 'About' page I see only a few lines of info, and no stats?
 
-This is possibly due to a mis-configured `NODE_PUBLIC_URI` variable in your `.env` file. If you are sending the wrong IP address for your Node to Chainpoint Core it will not be able to conduct audits of your Node, and it will not be able to send stats down to the Node. Make sure the IP address is *exactly* the same as the one you used to visit the Node UI in your browser.
+This is possibly due to a mis-configured `CHAINPOINT_NODE_PUBLIC_URI` variable in your `.env` file. If you are sending the wrong IP address for your Node to Chainpoint Core it will not be able to conduct audits of your Node, and it will not be able to send stats down to the Node. Make sure the IP address is *exactly* the same as the one you used to visit the Node UI in your browser.
 
 ### On the 'Activity' page I see that my Node has not received any hashes for a while. Is this OK?
 
