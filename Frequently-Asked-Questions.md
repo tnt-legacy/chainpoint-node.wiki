@@ -10,10 +10,6 @@ Visit the IP address of your Node in a browser. http://NODEIP
 
 By default, the password is the same as the Node's `NODE_TNT_ADDRESS` you configured in your `.env` file.
 
-### I'm using Microsoft's Edge browser, and I can't seem to login?
-
-We are aware of this issue and we will see if we can resolve it.
-
 ### Where in the UI do I find stats about my Node's health?
 
 Click on the menu button in the top right of the web page once you login. Open the 'About' page.
