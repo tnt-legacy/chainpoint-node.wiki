@@ -10,6 +10,16 @@ Visit the IP address of your Node in a browser. http://NODEIP
 
 By default, the password is the same as the Node's `NODE_TNT_ADDRESS` you configured in your `.env` file.
 
+### Can I change the password for the Node UI?
+
+Yes. Add an configuration variable to the `.env` file and restart your Node:
+
+```
+CHAINPOINT_NODE_UI_PASSWORD=mynewpassword
+```
+
+This is more fully documented in the `.env.sample` file in the root directory of this repository.
+
 ### Where in the UI do I find stats about my Node's health?
 
 Click on the menu button in the top right of the web page once you login. Open the 'About' page.
