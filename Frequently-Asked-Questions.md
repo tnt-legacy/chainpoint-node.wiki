@@ -147,6 +147,10 @@ Nodes will also log rewards to the Node console logging output.
 
 ## Operating and Monitoring a Node
 
+### I see an error like `ERROR : App : Startup : Error: Node URI Health Check Failed for URI`?
+
+When a Node (v1.4.1+) starts, it will attempt to make an HTTP request to itself using the public URI configured in the `.env` file. It does this to verify that your Node is actually listening and available on port 80 of the URI you specified. If it cannot reach itself, it will exit with a warning message in the Node logs. It does this to ensure that the Node operator did not make a mistake in the config of the Node, mismatching the actual IP address of the Node with the configured one. In this case it is better to "fail fast" in case of misconfiguration since a Node misconfigured this way will silently fail all audits since it will be unreachable from Core.
+
 ### I am seeing `WARNING : Orphan container` messages in the logs.
 
 We utilize two `docker-compose.yaml` files, one for the main application, and one that is only used if `ntpd` is not running on your system. In such a case we'll start an `ntpd` daemon in a docker container for you. When shutting down the main Node application Docker Compose will complain about this `orphan container` (which is not managed by the primary config). This warning can be safely ignored (the Docker team is working on a fix for this).
