@@ -42,7 +42,9 @@ Yes, as long as your Node is being audited and showing a delta of less than 1000
 
 Roughly every thirty minutes.
 
-### What are the rules of the audit queue?
+### Where do I find more info about the audit queue?
+
+[Audit Queue Announcement](https://medium.com/tierion/tierion-network-update-april-11-2018-3c2b7f80678c)
 
 [Audit Queue Rules](https://github.com/chainpoint/chainpoint-node/wiki/Chainpoint-Network-Reward-Queue-Rules)
 
