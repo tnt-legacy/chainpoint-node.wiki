@@ -36,6 +36,46 @@ Yes. Receiving hashes is not one of the criteria used for determining reward eli
 
 Yes, as long as your Node is being audited and showing a delta of less than 1000ms your Node is keeping good enough time. You won't fail an audit for time unless your Node is more than 5000ms off.
 
+## Audits
+
+### How often do audits take place?
+
+Roughly every thirty minutes.
+
+### What are the rules of the audit queue?
+
+[Audit Queue Rules](https://github.com/chainpoint/chainpoint-node/wiki/Chainpoint-Network-Reward-Queue-Rules)
+
+### If I fail one audit, do I drop to the bottom of the queue?
+
+No.
+
+### If I reboot my Node do I automatically fail an audit or drop to the bottom of the queue?
+
+No. Only if your Node was down at the very moment that an audit was attempted would you fail that one audit. That would result in a reduction of your audit score by 1.
+
+### The Node automatically restarts every day, will this cause me to fail an audit?
+
+No. The auto-restart is scheduled to avoid times when audits are likely to happen.
+
+### How do the audits work?
+
+The Chainpoint network Core servers will connect with every registered Node with a public URI configured. If the Node is reachable on the public Internet some data about the Node will be collected and a determination will be made as to whether the Node has passed or failed the audit. That information will be collected by Core and passed down to the Node, for display in the Node UI, when the next audit occurs.
+
+### What happens if my Node can't be reached at the public URI expected?
+
+It will fail the audit.
+
+### What is checked as part of the audit?
+
+The auditing process is looking for verifying some of the following:
+
+- Is the Node publicly available at the registered IP address?
+- Is the NTP time on the Node within acceptable tolerances when compare to global NTP time?
+- Does the Node have the required TNT balance associated with its Ethereum address?
+- Can the Node correctly answer a cryptographic challenge that verifies that it has a current and complete copy of the Chainpoint Calendar?
+- Is the Node running at least the minimum version of the Node software?
+
 ## Node Registration
 
 ### How much TNT balance is required to register a Node?
