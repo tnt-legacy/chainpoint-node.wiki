@@ -70,7 +70,7 @@ It will fail the audit.
 
 ### What is checked as part of the audit?
 
-The auditing process is looking for verifying some of the following:
+The audit process tries to verify the proper functioning of some of the following:
 
 - Is the Node publicly available at the registered IP address?
 - Is the NTP time on the Node within acceptable tolerances when compare to global NTP time?
