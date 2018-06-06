@@ -3,7 +3,7 @@ This document explains how to use a Chainpoint Node's API to create and verify a
 Each Chainpoint Node has a HTTP API. You can interact with the Node using any programming language that supports HTTP calls. For more complex scenarios we recommend using a client library such as our [chainpoint-client-js](https://github.com/chainpoint/chainpoint-client-js).
 
 ## Chainpoint Node service discovery
-The first step is to acquire the IP addresses of some Chainpoint Nodes on the network. The following URLs will provide a list of five public Chainpoint Nodes. The list of nodes is updated periodically.
+The first step is to acquire the IP addresses of some Chainpoint Nodes on the network. The following URLs will provide a list of twenty-five public Chainpoint Nodes. The list of nodes is updated periodically.
 
 ```
 https://a.chainpoint.org/nodes/random
