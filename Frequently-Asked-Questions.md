@@ -34,7 +34,7 @@ Yes. Receiving hashes is not one of the criteria used for determining reward eli
 
 ### The NTP field on the 'About' page shows a delta from the Core time. Is this OK?
 
-Yes, as long as your Node is being audited and showing a delta of less than 1000ms your Node is keeping good enough time. You won't fail an audit for time unless your Node is more than 5000ms off.
+Yes, as long as your Node is being audited and showing a delta of less than 1000ms your Node is keeping good enough time. You won't fail an audit for time unless your Node is more than 5000ms off. Most Nodes running NTP are within a few milliseconds of Core time continuously.
 
 ## Audits
 
@@ -50,15 +50,11 @@ Roughly every thirty minutes.
 
 ### If I fail one audit, do I drop to the bottom of the queue?
 
-No.
+No. Your audit score will be decremented by one. It may take days or weeks to drop to the bottom of the queue dependent on how long your Node was running cleanly before.
 
 ### If I reboot my Node do I automatically fail an audit or drop to the bottom of the queue?
 
-No. Only if your Node was down at the very moment that an audit was attempted would you fail that one audit. That would result in a reduction of your audit score by 1.
-
-### The Node automatically restarts every day, will this cause me to fail an audit?
-
-No. The auto-restart is scheduled to avoid times when audits are likely to happen.
+No. Only if your Node was down at the very moment that an audit was attempted would you fail that one audit. That would only result in a reduction of your audit score by 1.
 
 ### How do the audits work?
 
@@ -66,7 +62,7 @@ The Chainpoint network Core servers will connect with every registered Node with
 
 ### What happens if my Node can't be reached at the public URI expected?
 
-It will fail the audit.
+It will fail that audit.
 
 ### What is checked as part of the audit?
 
@@ -86,17 +82,9 @@ Currently, you need a minimum balance of 5000 TNT assigned to the Ethereum addre
 
 ### What are the current TNT rewards?
 
-A single node will receive 1,500 TNT every thirty minutes. The Node that will receive this reward is chosen randomly once every thirty minutes from the list of eligible Nodes. Nodes that are eligible for rewards must have passed all audit checks for the last two hours. Only one Node is chosen for each thirty minute reward period.
+A single node will receive 1,500 TNT every thirty minutes. The Node that will receive this reward is chosen once every thirty minutes from the queue of eligible Nodes. The [Chainpoint Network Queue Rules](https://github.com/chainpoint/chainpoint-node/wiki/Chainpoint-Network-Reward-Queue-Rules) can be found online. Only one Node is chosen for each thirty minute reward period.
 
-### I see a message in the logs like: "INFO : App : Performing daily Auto-restart... error Command failed with exit code 1."
-
-The current implementation of the Node application firewall requires a restart of the Node.js server process to pick up changes to the IP block list. This will happen once per day at a random time for each Node. This is to be considered normal operating behavior and doesn't need to be reported. Docker will automatically restart the process within a few seconds.
-
-### When I try to register my Node I see an Error “Maximum number of Node registrations has been reached” (status code 403)?
-
-The number of nodes that can register has been temporary limited. We will periodically increase the maximum registered Nodes. Please try again later.
-
-### When I try to register my Node I see an Error “Node version `1.2.0` or greater required” (status code 426)?
+### When I try to register my Node I see an Error “Upgrade Required” (status code 426)?
 
 To register, you must run the latest supported version of the Node software. Please upgrade and try again.
 
@@ -173,11 +161,11 @@ make logs
 
 ### Is it possible to receive a TNT reward if my Node has not received any hashes?
 
-Yes.
+Yes. Nodes are not required to have received hashes in order to be eligible for rewards.
 
 ### Can I check the health of my Node in the audit system?
 
-Yes! As of version 1.4.0 of the Chainpoint Node software there is a user interface available that will provide you with results of recent audits and other health data.
+Yes! As of version 1.4.0 of the Chainpoint Node software there is a Node UI interface available that will provide you with results of recent audits and other health data.
 
 ### Has my Node been selected to receive a TNT reward?
 
@@ -195,7 +183,7 @@ When a Node (v1.4.1+) starts, it will attempt to make an HTTP request to itself 
 
 ### I am seeing `WARNING : Orphan container` messages in the logs.
 
-We utilize two `docker-compose.yaml` files, one for the main application, and one that is only used if `ntpd` is not running on your system. In such a case we'll start an `ntpd` daemon in a docker container for you. When shutting down the main Node application Docker Compose will complain about this `orphan container` (which is not managed by the primary config). This warning can be safely ignored (the Docker team is working on a fix for this).
+We utilize two `docker-compose.yaml` files, one for the main application, and one that is only used if `ntpd` is not running on your system. In such a case we'll start an `ntpd` daemon in a docker container for you. When shutting down the main Node application Docker Compose will complain about this `orphan container` (which is not managed by the primary config). This warning can be safely ignored. This issue has been fixed by the Docker team and Upgrading `docker-compose` on your Node (or setting up a new Node using the official installation script) will resolve this problem.
 
 ### I am seeing `Range Error, Array Buffer allocation failed...` messages in the logs. What gives?
 
