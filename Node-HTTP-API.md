@@ -31,7 +31,7 @@ dig -t TXT _core.addr.chainpoint.org +short
 "c.chainpoint.org"
 ```
 
-Step 2 : Use one of the Core domains to discover available Nodes that are considered healthy. This will return an `Array` of `JSON` `Objects`, each of which will have a `public_uri` property representing a URI that can be used as the Base for all of the Node API requests documented below.
+Step 2 : Use one of the Core domains to discover available Nodes that are considered healthy using the Core `GET /nodes/random` endpoint. This will return an `Array` of `JSON` `Objects`, each of which will have a `public_uri` property representing a URI that can be used as the Base for all of the Node API requests documented below.
 
 Example using `a.chainpoint.org`:
 
