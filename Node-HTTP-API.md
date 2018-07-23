@@ -13,6 +13,8 @@ The Node HTTP API has been documented using Swagger.
 
 You can also use SwaggerHub to execute sample requests, and it will show you the `curl` commands needed to test out the API yourself.
 
+Additionally, there are a number of [RunKit](https://runkit.com/tierion) examples, some of which demonstrate the use of the [Chainpoint JavaScript client](https://github.com/chainpoint/chainpoint-client-js). If you are using that JS client it is less necessary to understand all of the details on this page as it handles all of this for you.
+
 ### API Examples
 
 The output of the `curl` samples provided here have been 'pretty printed' with the excellent [jq](https://stedolan.github.io/jq/) tool for easier readability. You can strip off the `| jq` portion of most of the example commands if you don't wish to install or use it.
