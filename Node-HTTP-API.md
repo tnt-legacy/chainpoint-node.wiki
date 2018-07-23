@@ -19,7 +19,34 @@ The output of the `curl` samples provided here have been 'pretty printed' with t
 
 #### Discovering a Node
 
-TBD
+Before interacting with a Node in the Chainpoint Network, it is necessary to discover a currently healthy set of Nodes. The Chainpoint Network provides a service discovery mechanism to identify both available `Core` endpoints, and from each Core can be discovered a list of healthy Nodes.
+
+Step 1 : Discover available Core domains via DNS `TXT` records. At the moment this returns:
+
+```shell
+dig -t TXT _core.addr.chainpoint.org +short
+
+"a.chainpoint.org"
+"b.chainpoint.org"
+"c.chainpoint.org"
+```
+
+Step 2 : Use one of the Core domains to discover available Nodes that are considered healthy. This will return an `Array` of `JSON` `Objects`, each of which will have a `public_uri` property representing a URI that can be used as the Base for all of the Node API requests documented below.
+
+Example using `a.chainpoint.org`:
+
+```shell
+curl -s -X GET https://a.chainpoint.org/nodes/random | jq
+
+[
+  {
+    "public_uri": "http://x.x.x.x"
+  },
+  {
+    "public_uri": "http://y.y.y.y"
+  }
+]
+```
 
 #### Submitting Hash(es)
 
