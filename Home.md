@@ -1,5 +1,7 @@
 Welcome to the chainpoint-node wiki!
 
+[Chainpoint Node HTTP API](Node-HTTP-API)
+
 [Chainpoint Node Operation: Frequently Asked Questions](Frequently-Asked-Questions)
 
 [Chainpoint Network Reward Queue Rules](Chainpoint-Network-Reward-Queue-Rules)
