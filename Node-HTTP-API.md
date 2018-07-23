@@ -1,5 +1,3 @@
-## Node HTTP API Examples
-
 A Chainpoint Node exposes a public HTTP API that can:
 
 * accept new hashes
