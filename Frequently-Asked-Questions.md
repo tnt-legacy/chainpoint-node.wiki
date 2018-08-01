@@ -76,6 +76,10 @@ The audit process tries to verify the proper functioning of some of the followin
 
 ## Node Registration
 
+### Can I register a Node at any time?
+
+Yes, it is now possible to register a Node at any time. There are no longer any limits placed on how many Nodes can join the network and there are no longer "registration events".
+
 ### How much TNT balance is required to register a Node?
 
 Currently, you need a minimum balance of 5000 TNT assigned to the Ethereum address you are trying to register your Node with.
@@ -156,6 +160,20 @@ make upgrade
 # and type 'control - c' when done watching logs
 make logs
 ```
+
+### How do I move an existing registered Node to a new server?
+
+Here are the steps in the process, along with which server (`old`|`new`) to run each step on:
+
+* [old] Run the `make print-auth-keys` task which will print your ETH address and the `HMAC` auth keys and backup this data safely somewhere.
+* [new] Startup and SSH to the new server and run the [Node installation script](https://github.com/chainpoint/chainpoint-node#install-docker-and-docker-compose) on that new server.
+* [new] Edit the `~/chainpoint-node/.env` file and configure it with the same `NODE_TNT_ADDRESS=` as the old server and set the `CHAINPOINT_NODE_PUBLIC_URI=` to the URI of the **new** server (`http://x.x.x.x`)
+* [new] Configure the new server to load the `HMAC` key on Node start by following the [instructions to restore](https://github.com/chainpoint/chainpoint-node#restore) the `HMAC` to the new machine. This will use the same `ETH` address and `HMAC` as the old server.
+* [new] Start the new server with `make up`. This will update your Core registration with the new URI of your Node.
+* [new] View the new server logs with `make logs`
+* [new] Ensure the new server logs don't provide any `ERROR` entries. If it does, search in this FAQ and the main README for likely solutions.
+* [new] Use a web browser and visit the IP address of the new Node in your browser to confirm it is publicly available. The default password for the UI is the `ETH` address of the Node.
+* [old] If all of the above steps are verified, destroy the old Node server if you choose.
 
 ## TNT Rewards, Balances and Credits
 
