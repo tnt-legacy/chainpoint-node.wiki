@@ -40,25 +40,25 @@ Yes, as long as your Node is being audited and showing a delta of less than 1000
 
 ### How often do audits take place?
 
-Roughly every thirty minutes.
-
-### Where do I find more info about the audit queue?
-
-[Audit Queue Announcement](https://medium.com/tierion/tierion-network-update-april-11-2018-3c2b7f80678c)
+Normal Audits take place every thirty minutes. Normal audits demonstrate a node is reachable and passes standard audit criteria. Daily Audits take place once per day. Daily Audits demonstrate that a node can create and verify a Chainpoint proof.
+See the Audit Queue Rules for details.
 
 [Audit Queue Rules](https://github.com/chainpoint/chainpoint-node/wiki/Chainpoint-Network-Reward-Queue-Rules)
 
+[Audit Queue Announcement](https://medium.com/tierion/tierion-network-update-april-11-2018-3c2b7f80678c)
+
 ### If I fail one audit, do I drop to the bottom of the queue?
 
-No. Your audit score will be decremented by one. It may take days or weeks to drop to the bottom of the queue dependent on how long your Node was running cleanly before.
+No. A Node's audit score is decremented by `1` for failing Normal Audits, and `96` for failing  Daily Audits. It may take several days to drop to the bottom of the queue dependending on how many audits a Node has previously passed.
 
 ### If I reboot my Node do I automatically fail an audit or drop to the bottom of the queue?
 
 No. Only if your Node was down at the very moment that an audit was attempted would you fail that one audit. That would only result in a reduction of your audit score by 1.
+If your Node is unreachable at the time of a Daily Audit check, the audit will be re-queued for several hours later. A maximum of three tries will be performed.
 
 ### How do the audits work?
 
-The Chainpoint network Core servers will connect with every registered Node with a public URI configured. If the Node is reachable on the public Internet some data about the Node will be collected and a determination will be made as to whether the Node has passed or failed the audit. That information will be collected by Core and passed down to the Node, for display in the Node UI, when the next audit occurs.
+The Chainpoint Network Core servers will connect with every registered Node with a public URI configured. If the Node is reachable on the public Internet, some data about the Node will be collected and a determination will be made as to whether the Node has passed or failed the audit. That information will be collected by Core and passed down to the Node, for display in the Node UI, when the next audit occurs.
 
 ### What happens if my Node can't be reached at the public URI expected?
 
@@ -73,6 +73,7 @@ The audit process tries to verify the proper functioning of some of the followin
 - Does the Node have the required TNT balance associated with its Ethereum address?
 - Can the Node correctly answer a cryptographic challenge that verifies that it has a current and complete copy of the Chainpoint Calendar?
 - Is the Node running at least the minimum version of the Node software?
+- Is the Node fully capable of accepting hashes, generating proofs, and verifying proofs against the Chainpoint Calendar.
 
 ## Node Registration
 
@@ -127,6 +128,8 @@ Nodes should have at least 1GB of RAM available. Servers with less than 1GB of R
 No. We do not allow Nodes to register that do not have a unique public IP address specified in their configuration. We do not allow Nodes to register with DNS names (which may mask the use of a single server to host multiple Nodes).
 
 Running more than one Node on a single server is not aligned with our mission to provide an efficient infrastructure for anchoring hashes of data to public blockchains at scale.
+
+Nodes that attempt to run more than one instance of the Node on a single server may not pass the daily end-to-end API functionality audits.
 
 ### How do I edit the `.env` file?
 

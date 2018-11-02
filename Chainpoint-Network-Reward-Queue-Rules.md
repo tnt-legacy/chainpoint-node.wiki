@@ -14,6 +14,7 @@
   - The winning Node is sent a reward and its audit score is reset to `0`
 - The audit score of a Node that *stops* advertising its public URI (a "private Node") will be decremented by `1` at the time of every audit so long as it remains private and until it reaches a score of `0`.
 - The audit score of a Node that *begins* advertising its public URI (a "public Node") will be incremented by `1` at the time of every audit as long it passes all other audit checks.
+- The audit score of a Node that fails the daily end-to-end API functionality test will be decremented by `96` audit score points for each day that it fails the tests.
 
 ### New Nodes:
 
@@ -29,5 +30,6 @@ Nodes are periodically audited. To pass an audit, a Node must pass *all* of the 
 - The reported system time of the Node must be within acceptable tolerances of the time as known to Chainpoint  Core. It is *highly* recommended that all Nodes run their own NTP server, or the NTP container provided by standard Node setup.
 - The Node must calculate and respond correctly to a changing cryptographic challenge that verifies the correctness and completeness of its Calendar data.
 - The Node must continuously maintain at least the required minimum balance of TNT associated with the Ethereum address the Node is registered with.
+- The Node must pass a daily end-to-end API functionality test. This includes demonstrating its ability to receive hashes, generate proofs, and verify those proofs. Nodes will be given several opportunities to pass each phase of the test over the course of a full day. Nodes that cannot perform these critical functions will be considered to have failed all audits for a day.
 
-Audits are currently conducted every 30 minutes.
+Audits are currently conducted every 30 minutes. End-to-end API functionality audits are currently conducted once per day.
